@@ -32,7 +32,18 @@ python demo.py
 
 Open the two grids in `outputs/joint-bounded-64-256/reference/`. Positions match left to right. Gold outlines mark fields that failed the split-half test or had an undefined score. The saved model has **64 of 64** repeatable fields in the first layer and **247 of 256** in the second. Four of the nine remaining upper units were silent. To run the notebooks locally, install `jupyterlab` in the same environment and start `jupyter lab`.
 
-### Compare the original fits
+## Reproduce the Section 4 tests
+
+Use the fixed dictionaries to run the disk, ring, shift and turn tests on synthetic images. Only NumPy is needed for these commands.
+
+```bash
+python section4.py --check --output outputs/example
+python section4.py --all --crossed --check --output outputs/section4
+```
+
+The first command compares 64 → 64 with 64 → 256. The second tests all 15 fits twice, once with the patch mean removed and once with it retained. Both compare the results with the original analysis. See the [Section 4 guide](docs/section4.md) for individual fits, per-unit responses and the counts in Figures 7–9 and Appendix B. The separate Section 4 archive includes the five joint fits in the catalog below.
+
+## Compare the original fits
 
 ```bash
 python demo.py --list
@@ -77,7 +88,7 @@ This exercises the learning procedure. It takes many more epochs to learn the pa
 python -m unittest discover -s tests -v
 ```
 
-The tests cover the patch draw, four priors, joint learning, inference, RF estimation, checksums and a reference Gaussian input for every fit. The scope is the dictionary and receptive-field comparisons. The separate disk, ring, grating, silencing and electrophysiology analyses are outside this release.
+The tests cover the patch draw, four priors, joint learning, inference, RF estimation, checksums and a reference Gaussian input for every fit. They also check the synthetic stimuli, joint inference and scoring used in Section 4. Run the commands above for the full numerical comparison. The silencing and electrophysiology analyses are outside this companion.
 
 ## Attribution and license
 
